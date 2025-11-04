@@ -1,0 +1,17 @@
+D:\C#(C sharp)\bin\Debug\net8.0\C#(C sharp).exe
+D:\C#(C sharp)\bin\Debug\net8.0\C#(C sharp).deps.json
+D:\C#(C sharp)\bin\Debug\net8.0\C#(C sharp).runtimeconfig.json
+D:\C#(C sharp)\bin\Debug\net8.0\C#(C sharp).dll
+D:\C#(C sharp)\bin\Debug\net8.0\C#(C sharp).pdb
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).GeneratedMSBuildEditorConfig.editorconfig
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).AssemblyInfoInputs.cache
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).AssemblyInfo.cs
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).csproj.CoreCompileInputs.cache
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).dll
+D:\C#(C sharp)\obj\Debug\net8.0\refint\C#(C sharp).dll
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).pdb
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).genruntimeconfig.cache
+D:\C#(C sharp)\obj\Debug\net8.0\ref\C#(C sharp).dll
+D:\C#(C sharp)\bin\Debug\net8.0\Pastel.dll
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sharp).csproj.AssemblyReference.cache
+D:\C#(C sharp)\obj\Debug\net8.0\C#(C sha.57ACB59C.Up2Date

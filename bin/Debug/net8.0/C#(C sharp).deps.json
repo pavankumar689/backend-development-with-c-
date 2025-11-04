@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "C#(C sharp)/1.0.0": {
+        "dependencies": {
+          "Pastel": "7.0.0"
+        },
+        "runtime": {
+          "C#(C sharp).dll": {}
+        }
+      },
+      "Pastel/7.0.0": {
+        "runtime": {
+          "lib/net8.0/Pastel.dll": {
+            "assemblyVersion": "7.0.0.0",
+            "fileVersion": "7.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "C#(C sharp)/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Pastel/7.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-g/3vT1ggvAvWq2bw9RagpyPYHnppKs+F4xw3P8cniSNRAUvtjO3/MHETTbzvXqGkZ18GoZA6xW5Zfh33jYiWLg==",
+      "path": "pastel/7.0.0",
+      "hashPath": "pastel.7.0.0.nupkg.sha512"
+    }
+  }
+}
