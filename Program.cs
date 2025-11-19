@@ -1,84 +1,61 @@
-﻿using System;
+using System.Reflection.Metadata.Ecma335;
 
-public class Books
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var blogs = new List<Blog>
 {
-    private string book1 = "";
-    private string book2 = "";
-    private string book3 = "";
-    private string book4 = "";
-    private string book5 = "";
+    new Blog { Title = "First Post", Content = "This is my first blog post." },
+    new Blog { Title = "Second Post", Content = "This is my second blog post." }
+};
 
-    public void AddBook()
+
+app.MapGet("/", () => "Hello World!");
+
+app.MapGet("/blogs/{id?}",(int id = 1) =>
+{   
+    if(id < 0 || id >= blogs.Count)
     {
-        Console.WriteLine("Enter the name of the book to add:");
-        string bookName = Console.ReadLine();
+        return Results.NotFound("Blog not found");
+    }                               
+    return Results.Ok(blogs[id]);
+});
 
-        if (book1 == "") book1 = bookName;
-        else if (book2 == "") book2 = bookName;
-        else if (book3 == "") book3 = bookName;
-        else if (book4 == "") book4 = bookName;
-        else if (book5 == "") book5 = bookName;
-        else Console.WriteLine("Library is full. Cannot add more books.");
-    }
+app.MapGet("/allblogs", () =>
+{
+    return blogs;
+});
 
-    public void ViewBooks()
+app.MapPost("/blogs", (Blog blog) =>
+{
+    blogs.Add(blog);
+    return Results.Created($"/blogs/{blogs.Count - 1}", blog);
+});
+
+app.MapDelete("/blogs/{id}", (int id) =>
+{
+    if (id < 0 || id >= blogs.Count)
     {
-        Console.WriteLine("Books in the library:");
-
-        if (book1 != "") Console.WriteLine(book1);
-        if (book2 != "") Console.WriteLine(book2);
-        if (book3 != "") Console.WriteLine(book3);
-        if (book4 != "") Console.WriteLine(book4);
-        if (book5 != "") Console.WriteLine(book5);
+        return Results.NotFound("Blog not found");
     }
+    blogs.RemoveAt(id);
+    return Results.NoContent();
+});
 
-    public void RemoveBook()
+app.MapPut("/blogs/{id}", (int id, Blog updatedBlog) =>
+{
+    if (id < 0 || id >= blogs.Count)
     {
-        Console.WriteLine("Enter the name of the book to remove:");
-        string bookName = Console.ReadLine();
-
-        if (book1 == bookName) book1 = "";
-        else if (book2 == bookName) book2 = "";
-        else if (book3 == bookName) book3 = "";
-        else if (book4 == bookName) book4 = "";
-        else if (book5 == bookName) book5 = "";
-        else Console.WriteLine("Book not found in the library.");
+        return Results.NotFound("Blog not found");
     }
+    blogs[id] = updatedBlog;
+    return Results.Ok(updatedBlog);
+});
 
-    // Entry point
-    public static void Main(string[] args)
-    {
-        Books library = new Books();   // created instance
-        Console.WriteLine("Library Management System");
+app.Run();
 
-        bool runTheCode = true;
-        while (runTheCode)
-        {
-            Console.WriteLine("\n1. Add Book\n2. View Books\n3. Remove Book\n4.searchforabook5. Exit");
-            string choice = Console.ReadLine();
-
-            switch (choice)
-            {
-                case "1":
-                    library.AddBook();
-                    break;
-
-                case "2":
-                    library.ViewBooks();
-                    break;
-
-                case "3":
-                    library.RemoveBook();
-                    break;
-
-                case "4":
-                    runTheCode = false;
-                    break;
-
-                default:
-                    Console.WriteLine("Invalid choice. Please try again.");
-                    break;
-            }
-        }
-    }
+public class Blog
+{
+    public required String Title { get; set; }
+    public required String Content { get; set; }
 }
